@@ -1,29 +1,31 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package util;
 
-/**
- *
- * @author James Rios
- */
-public class Product {
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.Objects;
 
-    private String name;
-    private int quantity;
-    private double cost;
+/** Producto registrado en el arreglo del reto mayor. */
+public final class Product {
+
+    private final String name;
+    private final int quantity;
+    private final BigDecimal cost;
 
     public Product(String name, int quantity, double cost) {
-        this.name = name;
+        this(name, quantity, BigDecimal.valueOf(cost));
+    }
+
+    public Product(String name, int quantity, BigDecimal cost) {
+        this.name = Objects.requireNonNull(name).strip();
+        if (this.name.isEmpty() || quantity < 0 || Objects.requireNonNull(cost).signum() < 0) {
+            throw new IllegalArgumentException("El producto requiere un nombre, una cantidad y un costo válidos.");
+        }
         this.quantity = quantity;
-        this.cost = cost;
+        this.cost = cost.setScale(2, RoundingMode.UNNECESSARY);
     }
 
     @Override
     public String toString() {
-        return "Product{" + "name=" + name + ", quantity=" + quantity + ", cost=" + cost + '}';
+        return name + " | Cantidad: " + quantity + " | Costo unitario: S/ " + cost.toPlainString();
     }
-
 }
-

@@ -1,56 +1,31 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package util;
 
+import java.math.BigDecimal;
 
-/**
- *
- * @author James Rios
- */
 public class Operaciones {
-    //Reto Mayor - Create an array that must contain the following attributes
-    private static lectura leer = new lectura();
-    private static int n; //The variable iniciatized the quantitty of reg_product
-
-    public static void reg_product(int n) {
-        Product[] prod = new Product[n];
-        String name;
-        int quantity=0;
-        double cost=0;
-
-        System.out.println("\n====================================");
-        System.out.println("========= REGISTER PRODUCTS =======");
-        System.out.println("======================================");
-
-        for (int i = 0; i < n; i++) {
-
-            System.out.println("PRODUCT NUMBER: " + i);
-            System.out.println("NAME: ");
-            name = leer.cadena();
-            System.out.println("QUANTITY: ");
-            quantity = leer.entero();
-            System.out.println("COST: ");
-            cost = leer.decimal();
-
-            prod[i] = new Product(name, quantity, cost);
-
-        }
-        System.out.println("\n=============================");
-        System.out.println("       REGISTER PRODUCTS:   ");
-        System.out.println("=============================");
-        for (int i = 0; i < prod.length; i++) {
-            System.out.println((i + i) + "." + prod[1].toString());
-        }
-    }
 
     public static void inicio() {
-        System.out.println("Enter the number of products:  ");
-        n = leer.entero();
-        reg_product(n);
-        leer.cerrar();
-
+        lectura.ejecutar(entrada -> registrar(entrada, entrada.cantidad("Cantidad de productos:")));
     }
 
+    public static void reg_product(int cantidad) {
+        lectura.validarCantidad(cantidad);
+        lectura.ejecutar(entrada -> registrar(entrada, cantidad));
+    }
+
+    private static void registrar(lectura entrada, int cantidad) {
+        Product[] productos = new Product[cantidad];
+        for (int indice = 0; indice < productos.length; indice++) {
+            System.out.println("Producto " + (indice + 1));
+            String nombre = entrada.texto("Nombre:");
+            int unidades = entrada.entero("Cantidad:", 0, Integer.MAX_VALUE);
+            BigDecimal costo = entrada.costo("Costo unitario (S/):");
+            productos[indice] = new Product(nombre, unidades, costo);
+        }
+
+        System.out.println("Productos registrados: " + productos.length);
+        for (int indice = 0; indice < productos.length; indice++) {
+            System.out.println((indice + 1) + ". " + productos[indice]);
+        }
+    }
 }

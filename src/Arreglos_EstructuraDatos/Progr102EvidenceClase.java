@@ -1,58 +1,36 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package Arreglos_EstructuraDatos;
 
-import static Arreglos_EstructuraDatos.Prog101EvidenceClase.inicio;
+import java.math.BigInteger;
 import util.lectura;
 
-/**
- *
- * @author James Rios
- */
 public class Progr102EvidenceClase {
-    //FACTORIAL
-    private static lectura leer = new lectura();
-    private static int[] numeros = new int[1000];
-    private static int cantidad;
 
-    public static void escribirArreglo() {
-        System.out.println("Agregar valores al arreglo: ");
-        for (int i = 0; i < cantidad; i++) {
-            System.out.print("> numeros[" + i + "]:");
-            numeros[i] = leer.entero();
-        }
-    }
-    public static int imprimirArreglo() {
-        System.out.println("\nRESULTADO: ");
-       
-        for (int i = 0; i < cantidad; i++) {
-            int FACTORIAL = 1;
-        
-        for (int j = 1; j <= numeros[i]; j++) {
-            FACTORIAL *= j;
-           
-        }
-       System.out.println("Factorial: " + FACTORIAL);
-   
-    }
-        return 0;
-  
-    }
+    private static final int MAX_FACTORIAL = 1000;
+
     public static void inicio() {
-        System.out.println("Cantidad de elementos: ");
-        cantidad = leer.entero();
-        escribirArreglo();
-        imprimirArreglo();
-        leer.cerrar();
+        lectura.ejecutar(entrada -> {
+            int cantidad = entrada.cantidad("Cantidad de factoriales:");
+            int[] numeros = new int[cantidad];
+            for (int indice = 0; indice < numeros.length; indice++) {
+                numeros[indice] = entrada.entero("Número [" + indice + "] para el factorial:", 0, MAX_FACTORIAL);
+            }
+
+            System.out.println("Factoriales calculados: " + numeros.length);
+            for (int numero : numeros) {
+                System.out.println(numero + "! = " + factorial(numero));
+            }
+        });
+    }
+
+    private static BigInteger factorial(int numero) {
+        BigInteger resultado = BigInteger.ONE;
+        for (int factor = 2; factor <= numero; factor++) {
+            resultado = resultado.multiply(BigInteger.valueOf(factor));
+        }
+        return resultado;
     }
 
     public static void main(String[] args) {
-        int cant;
-        System.out.println("Ingresa la cantidad de los números: ");
-        cant = leer.entero();
         inicio();
     }
 }
-

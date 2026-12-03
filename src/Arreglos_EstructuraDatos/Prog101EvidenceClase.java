@@ -1,44 +1,31 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package Arreglos_EstructuraDatos;
 
 import util.lectura;
 
-/**
- *private static lectura leer = new lectura();
- * @author James Rios
- */
 public class Prog101EvidenceClase {
 
-    private static lectura leer = new lectura();
-    private static String[] name = new String [1000];
-    //Ingresar 5 nombres - Pedir cuantos nombres ingresar, y que te lo imprima
-    public static void inicio(int cant){
-    String [] number = new String[5];
-        System.out.println("Tamaño del arreglo: " + number.length);
-        System.out.println("\nIngresar los valores del arreglo: ");
-        
-        for (int i = 0; i < number.length; i++) {
-            System.out.println("Agregar el nombre: ");
-            System.out.println(" ===== Nombre ====["+ i +"]: "); 
-            number[i] = leer.cadena();
+    public static void inicio(int cantidad) {
+        lectura.validarCantidad(cantidad);
+        lectura.ejecutar(entrada -> listarNombres(entrada, cantidad));
+    }
+
+    private static void listarNombres(lectura entrada, int cantidad) {
+        String[] nombres = new String[cantidad];
+        for (int indice = 0; indice < nombres.length; indice++) {
+            nombres[indice] = entrada.texto("Nombre [" + indice + "]:");
         }
-        System.out.println("----------------------");
-        System.out.println("    DATOS DE SALIDA:   ");
-        System.out.println("-----------------------");
-        System.out.println("\nResultados");
-        for (int i = 0; i < number.length; i++) {
-            System.out.println("==== Nombre ====["+ i +"]"+ number[i]);
+
+        System.out.println("Nombres registrados: " + nombres.length);
+        for (int indice = 0; indice < nombres.length; indice++) {
+            System.out.println("Nombre [" + indice + "] = " + nombres[indice]);
+        }
     }
+
+    public static void inicio() {
+        lectura.ejecutar(entrada -> listarNombres(entrada, entrada.cantidad("Cantidad de nombres:")));
     }
-    
+
     public static void main(String[] args) {
-        int cant;
-        System.out.println("Ingresa la cantidad de los nombres: ");
-        cant = leer.entero();
-        inicio(cant);
+        inicio();
     }
-    
 }
